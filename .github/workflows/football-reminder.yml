@@ -38,14 +38,14 @@ jobs:
 
   reminder:
     needs: tests
-    defaults:
-      run:
-        working-directory: '1. Schedule Reminder Recruitment - Thursday 11CET'
     if: >-
       github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
       (github.event_name == 'workflow_dispatch' || vars.THURSDAY_AUTOMATION_ENABLED == 'true')
     runs-on: [self-hosted, linux, x64, football-thursday]
     timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: '1. Schedule Reminder Recruitment - Thursday 11CET'
     env:
       FOOTBALL_STATE_DIR: ${{ vars.FOOTBALL_STATE_DIR }}
     steps:
