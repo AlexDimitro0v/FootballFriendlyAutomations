@@ -184,8 +184,10 @@ class CloudTests(unittest.TestCase):
             path = Path(folder) / "config.json"
             path.write_text(json.dumps({"photo": "session-photo.png", "receipt_journals": ["sent-events.json"]}))
             cfg = configured_paths(path)
-            self.assertEqual(cfg["photo"], str(path.parent / "session-photo.png"))
-            self.assertEqual(cfg["receipt_journals"], [str(path.parent / "sent-events.json")])
+            # Normalize filesystem aliases and directory capitalization on Windows.
+            self.assertEqual(Path(cfg["photo"]), (path.parent / "session-photo.png").resolve())
+            self.assertEqual([Path(item) for item in cfg["receipt_journals"]],
+                             [(path.parent / "sent-events.json").resolve()])
 
     @unittest.skipIf(os.name == "nt", "Linux-specific configuration check")
     def test_windows_paths_rejected_on_linux(self):
