@@ -23,6 +23,9 @@ jobs:
   tests:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: '0. Schedule WhatsApp Group Post - Sunday 11CET'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,6 +38,9 @@ jobs:
 
   announce:
     needs: tests
+    defaults:
+      run:
+        working-directory: '0. Schedule WhatsApp Group Post - Sunday 11CET'
     # An always-on CLOUD VM, not the user's Windows machine.
     # Scheduled sending is disabled until the repository variable is set explicitly.
     if: >-
@@ -68,7 +74,7 @@ jobs:
           test -f "$SUNDAY_STATE_DIR/config.json"
           "$SUNDAY_STATE_DIR/venv/bin/python" -c 'from announce import state_directory; state_directory()'
         env:
-          PYTHONPATH: ${{ github.workspace }}/sunday_announcement
+          PYTHONPATH: ${{ github.workspace }}/0. Schedule WhatsApp Group Post - Sunday 11CET/sunday_announcement
       - name: Run Sunday announcement
         env:
           SUNDAY_RUN_CREATED_AT: ${{ steps.origin.outputs.created_at }}
