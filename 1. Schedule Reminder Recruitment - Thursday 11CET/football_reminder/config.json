@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "sending_enabled": true,
+  "sending_enabled": false,
   "codex_thursday_disabled_confirmed": false,
   "verified_whatsapp_invite": "",
   "event_url": "",
